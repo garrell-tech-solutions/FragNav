@@ -1,0 +1,18 @@
+version: 2
+
+# Security fixes only: this is a fork that is no longer worked on. A limit of zero stops
+# routine updates and leaves security updates on. To turn routine updates on, remove the limit and
+# add a cooldown.
+#
+# Each ecosystem's fixes arrive in one pull request, so they don't collide in the lockfile.
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 0
+    groups:
+      gradle-security:
+        applies-to: security-updates
+        patterns: ['*']
